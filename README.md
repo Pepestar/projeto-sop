@@ -1,36 +1,158 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sistema de Controle Financeiro SOP
 
-## Getting Started
+Sistema de controle financeiro para gestão de processos orçamentários públicos, desenvolvido com foco nas três principais entidades de negócio do SOP (Sistema de Orçamento Público).
 
-First, run the development server:
+## 📋 Sobre o Projeto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+O controle financeiro da SOP é realizado através de três entidades principais:
+
+- **Despesa**: Agrega informações referente aos processos financeiros da instituição
+- **Empenho**: Garante o comprometimento do governo em executar a dívida referente às despesas  
+- **Pagamento**: Efetiva a execução das dívidas da instituição
+
+> **Status atual**: Implementada apenas a funcionalidade de **Despesas**
+
+## 🚀 Tecnologias Utilizadas
+
+- **Next.js** - Framework React para produção
+- **TypeScript** - Superset JavaScript com tipagem estática
+- **Tailwind CSS** - Framework CSS utilitário
+- **Redux Toolkit** - Gerenciamento de estado
+- **React Hook Form** - Gerenciamento de formulários (presumível)
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── app/                    # App Router do Next.js
+│   ├── despesas/          # Páginas relacionadas a despesas
+│   ├── favicon.ico        # Ícone do site
+│   ├── globals.css        # Estilos globais
+│   ├── layout.tsx         # Layout principal
+│   ├── page.tsx           # Página inicial
+│   └── providers.tsx      # Providers (Redux, etc.)
+├── components/            # Componentes reutilizáveis
+│   ├── DespesaForm.tsx    # Formulário de despesas
+│   ├── DespesasList.tsx   # Lista de despesas
+│   ├── EmpenhosForm.tsx   # Formulário de empenhos (futuro)
+│   ├── EmpenhosList.tsx   # Lista de empenhos (futuro)
+│   ├── Layout.tsx         # Componente de layout
+│   ├── PagamentoForm.tsx  # Formulário de pagamentos (futuro)
+│   └── PagamentosList.tsx # Lista de pagamentos (futuro)
+├── redux/                 # Configuração do Redux
+├── slices/               # Redux Toolkit slices
+│   ├── despesasSlice.ts  # Slice para despesas
+│   ├── empenhosSlice.ts  # Slice para empenhos (futuro)
+│   ├── pagamentoSlice.ts # Slice para pagamentos (futuro)
+│   └── store.ts          # Configuração da store
+├── schemas/              # Schemas de validação
+├── services/             # Serviços e APIs
+│   ├── api.ts            # Configuração da API
+│   ├── despesasService.ts # Serviços de despesas
+│   ├── empenhoService.ts  # Serviços de empenhos (futuro)
+│   └── pagamentoService.ts # Serviços de pagamentos (futuro)
+└── types/                # Definições de tipos TypeScript
+    └── index.ts          # Tipos principais
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Funcionalidades Implementadas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Despesas
+- ✅ Cadastro de despesas
+- ✅ Visualização de despesas
+- ✅ Edição de despesas
+- ✅ Exclusão de despesas
+- ✅ Listagem com filtros
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Empenhos (Pendente)
+- ⏳ Cadastro de empenhos
+- ⏳ Visualização de empenhos
+- ⏳ Edição de empenhos
+- ⏳ Exclusão de empenhos
 
-## Learn More
+### Pagamentos (Pendente)
+- ⏳ Cadastro de pagamentos
+- ⏳ Visualização de pagamentos
+- ⏳ Edição de pagamentos
+- ⏳ Exclusão de pagamentos
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Como Executar
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Pré-requisitos
+- Node.js (versão 18 ou superior)
+- npm ou yarn
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Instalação
 
-## Deploy on Vercel
+1. Clone o repositório
+```bash
+git clone [url-do-repositorio]
+cd sistema-sop
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. Instale as dependências
+```bash
+npm install
+# ou
+yarn install
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Execute o projeto em desenvolvimento
+```bash
+npm run dev
+# ou
+yarn dev
+```
+
+4. Acesse o sistema em [http://localhost:3000](http://localhost:3000)
+
+## 🔧 Scripts Disponíveis
+
+```bash
+npm run dev      # Executa em modo desenvolvimento
+npm run build    # Gera build de produção
+npm run start    # Executa build de produção
+npm run lint     # Executa verificação de código
+```
+
+## 📱 Funcionalidades da Interface
+
+- Interface responsiva com Tailwind CSS
+- Formulários com validação
+- Gerenciamento de estado com Redux
+- Componentização modular
+- Tipagem completa com TypeScript
+
+## 🔄 Estado da Aplicação
+
+O estado da aplicação é gerenciado através do Redux Toolkit, com slices específicos para cada entidade:
+- `despesasSlice`: Gerencia o estado das despesas
+- `empenhosSlice`: Preparado para gerenciar empenhos
+- `pagamentoSlice`: Preparado para gerenciar pagamentos
+
+## 📋 Próximos Passos
+
+1. Implementar funcionalidades de Empenhos
+2. Implementar funcionalidades de Pagamentos
+3. Adicionar relacionamentos entre as entidades
+4. Implementar dashboard com resumos financeiros
+5. Adicionar relatórios e exportações
+6. Implementar autenticação e autorização
+
+## 🤝 Contribuição
+
+Para contribuir com o projeto:
+
+1. Faça um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença [MIT](LICENSE).
+
+---
+
+**Desenvolvido para gestão eficiente de processos financeiros públicos** 🏛️

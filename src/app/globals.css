@@ -24,3 +24,258 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.input {
+  @apply border border-gray-300 rounded-md px-3 py-2 w-full
+    focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition;
+}
+
+button {
+  @apply font-semibold rounded-md transition;
+}
+
+/* ===== ESTILOS PERSONALIZADOS PARA O SISTEMA DE DESPESAS ===== */
+
+/* Scrollbar personalizada */
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(203 213 224) rgb(247 250 252);
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  height: 6px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: rgb(247 250 252);
+  border-radius: 3px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: rgb(203 213 224);
+  border-radius: 3px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+  background: rgb(160 174 192);
+}
+
+/* Container principal */
+.table-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Espaçamento de seções */
+.section-spacing {
+  @apply mb-8;
+}
+
+@media (max-width: 640px) {
+  .section-spacing {
+    @apply mb-6;
+  }
+}
+
+/* Animações personalizadas */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.loading-pulse {
+  animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.card-enter {
+  animation: slideInUp 0.4s ease-out;
+}
+
+/* Card hover effect para mobile */
+.mobile-card {
+  background: linear-gradient(135deg, #ffffff 0%, rgb(248 250 252) 100%);
+  border: 1px solid rgb(226 232 240);
+  transition: all 0.3s ease;
+}
+
+.mobile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: rgb(203 213 224);
+}
+
+/* Valores monetários */
+.currency-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+/* Efeito ripple para botões de ação */
+.delete-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.delete-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.delete-button:active::after {
+  width: 120px;
+  height: 120px;
+}
+
+/* Focus outline acessível */
+.focus-outline {
+  @apply outline-2 outline-transparent outline-offset-2;
+}
+
+.focus-outline:focus {
+  @apply outline-blue-500;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Hover effects para linhas da tabela */
+.table-row:hover {
+  @apply bg-gray-50;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Estados dos badges com cores personalizadas */
+.badge-pago {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-pendente {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-vencido {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Responsividade aprimorada */
+@media (max-width: 1024px) {
+  .responsive-table {
+    @apply text-sm;
+  }
+  
+  .responsive-table th,
+  .responsive-table td {
+    @apply px-2 py-3;
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-table {
+    @apply text-xs;
+  }
+  
+  .responsive-table th,
+  .responsive-table td {
+    @apply px-1 py-2;
+  }
+  
+  .table-container {
+    @apply px-4;
+  }
+}
+
+/* Estados vazios estilizados */
+.empty-state {
+  background: linear-gradient(135deg, rgb(248 250 252) 0%, #ffffff 100%);
+}
+
+/* Melhorias na tipografia */
+.table-header {
+  @apply font-semibold tracking-wide uppercase;
+}
+
+/* Transições suaves globais para elementos interativos */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Classes utilitárias personalizadas */
+.card-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.card-shadow-hover:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Gradientes para status */
+.status-gradient-success {
+  background: linear-gradient(135deg, rgb(134 239 172) 0%, rgb(187 247 208) 100%);
+}
+
+.status-gradient-warning {
+  background: linear-gradient(135deg, rgb(254 240 138) 0%, rgb(253 224 71) 100%);
+}
+
+.status-gradient-danger {
+  background: linear-gradient(135deg, rgb(252 165 165) 0%, rgb(254 202 202) 100%);
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .mobile-card {
+    background: linear-gradient(135deg, rgb(30 41 59) 0%, rgb(15 23 42) 100%);
+    border-color: rgb(71 85 105);
+  }
+  
+  .mobile-card:hover {
+    border-color: rgb(100 116 139);
+  }
+  
+  .table-row:hover {
+    @apply bg-slate-800;
+  }
+  
+  .empty-state {
+    background: linear-gradient(135deg, rgb(30 41 59) 0%, rgb(15 23 42) 100%);
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "despesas": [
+    {
+      "id": "7261",
+      "numeroProtocolo": "1231231",
+      "tipo": "Compras",
+      "dataProtocolo": "2025-07-15T22:06",
+      "dataVencimento": "2025-07-31",
+      "credor": "matt",
+      "valor": 400,
+      "descricao": "blablabla"
+    }
+  ],
+  "empenhos": [
+    {
+      "id": "1",
+      "numeroEmpenho": "E-001",
+      "dataEmpenho": "2025-08-01",
+      "valor": 4000,
+      "observacao": "Primeira parcela",
+      "despesaId": 1
+    }
+  ],
+  "pagamentos": [
+    {
+      "id": "1",
+      "numeroPagamento": "P-001",
+      "dataPagamento": "2025-08-10",
+      "valor": 2000,
+      "observacao": "Pagamento inicial",
+      "empenhoId": 1
+    }
+  ]
+}
